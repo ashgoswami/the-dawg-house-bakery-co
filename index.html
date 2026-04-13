@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dawg House Bakery Co. — Macro-Conscious Indulgence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F9F5EE;--cream-dark:#EFE8D8;--cream-mid:#F4EEE2;
+  --brown-light:#C8A97E;--brown:#8B6343;--brown-dark:#5C3D1E;
+  --charcoal:#1E1A16;--text-muted:#7A6A5A;--accent:#C45E2A;--white:#FFFFFF;
+  --serif:'Playfair Display',Georgia,serif;
+  --serif2:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--charcoal);line-height:1.6;overflow-x:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(249,245,238,0.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,169,126,0.25);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:var(--serif);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-dark);font-weight:500;line-height:1.3;text-align:center}
+.nav-logo span{display:block;font-family:var(--serif2);font-size:.65rem;letter-spacing:.25em;color:var(--brown-light);font-weight:300;font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--brown-dark)}
+.nav-cta{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--brown-dark);border:none;padding:.6rem 1.4rem;cursor:pointer;transition:background .2s;font-family:var(--sans);font-weight:500}
+.nav-cta:hover{background:var(--accent)}
+.hero{min-height:92vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5rem 3rem 4rem;position:relative;overflow:hidden;gap:4rem}
+.hero-bg-text{position:absolute;right:-0.02em;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:clamp(9rem,18vw,20rem);font-weight:700;color:rgba(200,169,126,0.07);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.03em}
+.hero-content{position:relative;z-index:1}
+.hero-tag{font-family:var(--serif2);font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;font-style:italic}
+.hero-tag::before{content:'';display:block;width:36px;height:1px;background:var(--brown-light)}
+h1{font-family:var(--serif);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:400;line-height:1.06;color:var(--brown-dark);margin-bottom:1.35rem;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:1rem;color:var(--text-muted);max-width:460px;margin-bottom:2.25rem;line-height:1.8;font-weight:300}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{font-family:var(--sans);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--white);background:var(--brown-dark);border:none;padding:.9rem 2rem;cursor:pointer;transition:background .2s,transform .15s;font-weight:500;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--accent);transform:translateY(-1px)}
+.btn-ghost{font-family:var(--sans);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brown-dark);background:transparent;border:1px solid var(--brown-light);padding:.9rem 2rem;cursor:pointer;transition:all .2s;font-weight:400;text-decoration:none;display:inline-block}
+.btn-ghost:hover{background:var(--cream-dark)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(200,169,126,.3)}
+.stat-num{font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--brown);display:block;line-height:1;margin-bottom:.3rem}
+.stat-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+.hero-visual{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hv-card{background:var(--white);border:1px solid rgba(200,169,126,.2);padding:1.5rem;position:relative}
+.hv-card.tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.hv-card-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:.75rem;font-weight:500}
+.hv-card-name{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--brown-dark);margin-bottom:.5rem;line-height:1.2}
+.hv-macro-row{display:flex;gap:.4rem;margin-top:auto;padding-top:1rem}
+.hv-macro{flex:1;background:rgba(200,169,126,.1);padding:.5rem .3rem;text-align:center}
+.hv-macro-val{font-family:var(--serif);font-size:.9rem;font-weight:500;color:var(--brown);display:block;line-height:1;margin-bottom:.15rem}
+.hv-macro-lbl{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.hv-cal{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.25rem}
+.hv-cal-lbl{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.hv-protein-bar{height:6px;background:rgba(200,169,126,.15);margin-top:.75rem;margin-bottom:.25rem;overflow:hidden}
+.hv-protein-fill{height:100%;background:var(--brown)}
+.ticker-strip{background:var(--brown-dark);padding:.65rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tickerMove 22s linear infinite}
+.ticker-item{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brown-light);padding:0 2.5rem;font-weight:500}
+.ticker-sep{color:rgba(200,169,126,.35);font-size:.6rem}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section-label{font-family:var(--serif2);font-style:italic;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:.65rem}
+.section-title{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,2.75rem);font-weight:400;color:var(--brown-dark);line-height:1.15;margin-bottom:1.1rem;letter-spacing:-.02em}
+.section-desc{font-size:.95rem;color:var(--text-muted);line-height:1.8;font-weight:300}
+.about-section{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:480px}
+.about-left{background:var(--brown-dark);padding:4.5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+.about-left p{font-size:.9rem;color:rgba(239,232,216,.65);line-height:1.85;font-weight:300;margin-bottom:1.25rem}
+.about-right{background:var(--cream-dark);padding:4.5rem 3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-content:center}
+.about-stat{border-left:2px solid var(--brown-light);padding-left:1.25rem}
+.about-stat-num{font-family:var(--serif);font-size:2.8rem;font-weight:700;color:var(--brown);line-height:1;margin-bottom:.3rem}
+.about-stat-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);line-height:1.5}
+.menu-section{padding:5rem 3rem;background:var(--white)}
+.menu-inner{max-width:1200px;margin:0 auto}
+.menu-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;padding-bottom:1.75rem;border-bottom:1px solid rgba(200,169,126,.25)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.menu-card{background:var(--cream);padding:2.25rem 1.75rem;transition:background .25s;cursor:pointer;position:relative;overflow:hidden}
+.menu-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .3s ease}
+.menu-card:hover{background:var(--cream-dark)}
+.menu-card:hover::after{width:100%}
+.card-tag{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:.85rem;font-weight:500}
+.card-name{font-family:var(--serif);font-size:1.55rem;font-weight:500;color:var(--brown-dark);margin-bottom:.6rem;line-height:1.2}
+.card-desc{font-size:.83rem;color:var(--text-muted);line-height:1.75;margin-bottom:1.5rem;font-weight:300}
+.macro-bar{display:flex;gap:.4rem;margin-bottom:.9rem}
+.macro-pill{flex:1;background:rgba(200,169,126,.1);border:1px solid rgba(200,169,126,.18);padding:.55rem .4rem;text-align:center}
+.macro-val{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--brown);display:block;line-height:1;margin-bottom:.18rem}
+.macro-lbl{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.cal-row{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid rgba(200,169,126,.2)}
+.cal-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.cal-val{font-family:var(--serif);font-size:.95rem;font-weight:500;color:var(--accent)}
+.protein-strip{height:4px;background:rgba(200,169,126,.15);margin-bottom:1.5rem;overflow:hidden}
+.protein-fill{height:100%;background:var(--brown)}
+.ingredients-section{padding:5rem 3rem;background:var(--cream)}
+.ingredients-inner{max-width:1200px;margin:0 auto}
+.ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.ing-card{background:var(--white);border:1px solid rgba(200,169,126,.15);padding:1.75rem 1.5rem;transition:border-color .2s}
+.ing-card:hover{border-color:var(--brown-light)}
+.ing-icon{width:44px;height:44px;background:var(--brown-dark);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem}
+.ing-icon svg{width:22px;height:22px;fill:var(--cream)}
+.ing-title{font-family:var(--serif);font-size:1.05rem;font-weight:500;color:var(--brown-dark);margin-bottom:.5rem}
+.ing-desc{font-size:.8rem;color:var(--text-muted);line-height:1.7;font-weight:300}
+.process-section{background:var(--brown-dark);padding:5rem 3rem}
+.process-inner{max-width:1200px;margin:0 auto}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:3rem}
+.process-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,169,126,.1);padding:2rem 1.5rem;transition:background .2s}
+.process-card:hover{background:rgba(255,255,255,.08)}
+.process-num{font-family:var(--serif);font-size:3.5rem;font-weight:700;color:rgba(200,169,126,.15);line-height:1;margin-bottom:.75rem}
+.process-title{font-family:var(--serif);font-size:1.1rem;font-weight:500;color:var(--cream);margin-bottom:.5rem}
+.process-desc{font-size:.82rem;color:rgba(239,232,216,.55);line-height:1.75;font-weight:300}
+.macros-section{padding:5rem 3rem;background:var(--cream-dark)}
+.macros-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center}
+.macro-compare-table{margin-top:2rem;border:1px solid rgba(200,169,126,.2)}
+.mc-header{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;background:var(--brown-dark);padding:.75rem 1rem}
+.mc-header span{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--brown-light);font-weight:500}
+.mc-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;padding:.9rem 1rem;border-top:1px solid rgba(200,169,126,.15);background:var(--white);transition:background .15s}
+.mc-row:hover{background:var(--cream)}
+.mc-row span{font-size:.85rem;color:var(--charcoal);display:flex;align-items:center}
+.mc-row .name{font-family:var(--serif);font-weight:500;color:var(--brown-dark);font-size:.95rem}
+.mc-row .highlight{color:var(--accent);font-family:var(--serif);font-weight:500;font-size:1rem}
+.macro-cta-box{background:var(--brown-dark);padding:2.5rem;margin-top:2rem}
+.macro-cta-box p{font-size:.85rem;color:rgba(239,232,216,.65);line-height:1.8;margin-bottom:1.5rem;font-weight:300}
+.order-section{background:var(--brown-dark);padding:5rem 3rem}
+.order-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.order-form-wrap{background:rgba(255,255,255,.05);border:1px solid rgba(200,169,126,.15);padding:2.5rem}
+.form-title{font-family:var(--serif);font-size:1.5rem;color:var(--cream);margin-bottom:.4rem;font-weight:500}
+.form-sub{font-size:.82rem;color:rgba(200,169,126,.65);margin-bottom:2rem;font-weight:300}
+.form-row{margin-bottom:1.25rem}
+.form-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--brown-light);display:block;margin-bottom:.5rem;font-weight:500}
+.form-input{width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(200,169,126,.2);color:var(--cream);font-family:var(--sans);font-size:.88rem;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--brown-light)}
+.form-input::placeholder{color:rgba(200,169,126,.35)}
+.form-select{width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(200,169,126,.2);color:var(--cream);font-family:var(--sans);font-size:.88rem;outline:none;appearance:none;cursor:pointer}
+.form-select option{background:var(--brown-dark);color:var(--cream)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{width:100%;padding:1rem;background:var(--accent);border:none;cursor:pointer;color:var(--white);font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:background .2s;margin-top:.5rem}
+.form-submit:hover{background:var(--brown-light)}
+.order-info .section-label{color:var(--brown-light)}
+.order-info .section-title{color:var(--cream)}
+.order-info p{font-size:.88rem;color:rgba(239,232,216,.6);line-height:1.85;margin-bottom:1.25rem;font-weight:300}
+.order-detail-row{display:flex;gap:1rem;align-items:start;padding:1rem 0;border-bottom:1px solid rgba(200,169,126,.12)}
+.order-detail-row:last-child{border-bottom:none}
+.odr-icon{width:32px;height:32px;background:rgba(200,169,126,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;font-family:var(--serif);font-size:.75rem;font-weight:700;color:var(--brown-light)}
+.odr-title{font-family:var(--serif);font-size:.95rem;color:var(--cream);margin-bottom:.25rem;font-weight:500}
+.odr-text{font-size:.8rem;color:rgba(200,169,126,.55);line-height:1.6;font-weight:300}
+footer{background:var(--charcoal);padding:3.5rem 3rem 2rem}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(200,169,126,.12)}
+.footer-logo{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--cream);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.footer-logo span{display:block;font-family:var(--serif2);font-style:italic;font-size:.65rem;color:var(--brown-light);letter-spacing:.2em;font-weight:300;margin-top:.1rem}
+.footer-tagline{font-size:.8rem;color:rgba(200,169,126,.4);line-height:1.7;margin-top:.75rem;font-weight:300}
+.footer-col-title{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:1rem;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{font-size:.82rem;color:rgba(200,169,126,.45);text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:var(--brown-light)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.75rem}
+.footer-copy{font-size:.72rem;color:rgba(200,169,126,.3);letter-spacing:.08em}
+.footer-socials{display:flex;gap:1rem}
+.footer-socials a{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(200,169,126,.4);text-decoration:none;transition:color .2s}
+.footer-socials a:hover{color:var(--brown-light)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease forwards;opacity:0}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:5rem 1.5rem 3rem;gap:2.5rem}
+  .hero-visual{display:none}
+  h1{font-size:2.8rem}
+  .about-section{grid-template-columns:1fr}
+  .about-right{grid-template-columns:1fr 1fr}
+  .menu-grid,.ing-grid,.process-grid{grid-template-columns:1fr}
+  .macros-inner,.order-inner{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .menu-section,.ingredients-section,.macros-section{padding:4rem 1.5rem}
+  .about-left,.about-right,.process-section,.order-section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">The Dawg House Bakery Co.<span>Macro-Conscious Indulgence</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#macros">Macros</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg-text">DAWG</div>
+  <div class="hero-content">
+    <p class="hero-tag fade-up">Est. in the pursuit of gains</p>
+    <h1 class="fade-up d1">Baked for the<br><em>body-conscious</em><br>sweet tooth.</h1>
+    <p class="hero-desc fade-up d2">High-protein desserts crafted with precision. No compromise on taste. No hiding the numbers. Real macros, real ingredients, real indulgence.</p>
+    <div class="hero-actions fade-up d3">
+      <a class="btn-primary" href="#menu" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'});return false">Explore Menu</a>
+      <a class="btn-ghost" href="#order" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'});return false">Place an Order</a>
+    </div>
+    <div class="hero-stats fade-up d4">
+      <div><span class="stat-num">40g</span><span class="stat-label">Max protein</span></div>
+      <div><span class="stat-num">3</span><span class="stat-label">Signature recipes</span></div>
+      <div><span class="stat-num">0</span><span class="stat-label">Compromises</span></div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up d2">
+    <div class="hv-card tall">
+      <div>
+        <p class="hv-card-tag">Signature Item</p>
+        <p class="hv-card-name">Protein Brownie</p>
+        <div class="hv-protein-bar"><div class="hv-protein-fill" style="width:85%"></div></div>
+        <p style="font-size:.7rem;color:var(--text-muted);margin-bottom:.5rem;letter-spacing:.08em">Protein density</p>
+        <p style="font-size:.8rem;color:var(--text-muted);line-height:1.65;font-weight:300">Dense, fudgy, and packed with isolate protein without sacrificing the classic brownie crumb.</p>
+      </div>
+      <div class="hv-macro-row">
+        <div class="hv-macro"><span class="hv-macro-val">40g</span><span class="hv-macro-lbl">Protein</span></div>
+        <div class="hv-macro"><span class="hv-macro-val">11g</span><span class="hv-macro-lbl">Carbs</span></div>
+        <div class="hv-macro"><span class="hv-macro-val">4g</span><span class="hv-macro-lbl">Fat</span></div>
+      </div>
+    </div>
+    <div class="hv-card" style="align-self:start">
+      <p class="hv-card-tag">Fan Favorite</p>
+      <p class="hv-card-name">Protein Cake</p>
+      <div class="hv-cal">190</div>
+      <p class="hv-cal-lbl">kcal per serving</p>
+    </div>
+    <div class="hv-card" style="background:var(--brown-dark);border-color:transparent">
+      <p class="hv-card-tag" style="color:var(--brown-light)">New Arrival</p>
+      <p class="hv-card-name" style="color:var(--cream)">Cake Pops</p>
+      <p style="font-size:.75rem;color:rgba(239,232,216,.55);line-height:1.6;font-weight:300;margin-top:.4rem">Bite-sized. High-protein. Highly addictive.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-inner">
+    <span class="ticker-item">High Protein</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Fresh to Order</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Macro Transparent</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">No Fillers</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Real Ingredients</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Zero Compromises</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">The Dawg House</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">High Protein</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Fresh to Order</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Macro Transparent</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">No Fillers</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Real Ingredients</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Zero Compromises</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">The Dawg House</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<div class="about-section" id="about">
+  <div class="about-left">
+    <p class="section-label" style="color:var(--brown-light)">Our Story</p>
+    <h2 class="section-title" style="color:var(--cream)">Built in a kitchen.<br><em style="color:var(--brown-light)">Engineered in a gym.</em></h2>
+    <p>The Dawg House started with a simple frustration — protein bars that taste like chalk and "healthy" desserts that are anything but satisfying. We set out to fix that by combining real baking craft with macro precision.</p>
+    <p>Every recipe is tested until the protein hits the target and the flavor hits even harder. We're not a supplement company trying to bake. We're bakers who take your macros seriously.</p>
+    <a class="btn-ghost" style="border-color:rgba(200,169,126,.4);color:var(--cream);margin-top:.5rem" href="#process" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'});return false">How We Bake</a>
+  </div>
+  <div class="about-right">
+    <div class="about-stat"><div class="about-stat-num">40g</div><div class="about-stat-label">Peak protein per serving across our menu</div></div>
+    <div class="about-stat"><div class="about-stat-num">3</div><div class="about-stat-label">Signature high-protein recipes</div></div>
+    <div class="about-stat"><div class="about-stat-num">100%</div><div class="about-stat-label">Fresh-to-order, never frozen</div></div>
+    <div class="about-stat"><div class="about-stat-num">0g</div><div class="about-stat-label">Trans fats across the entire menu</div></div>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <div>
+        <p class="section-label">The Menu</p>
+        <h2 class="section-title">Every macro,<br><em style="color:var(--accent)">accounted for.</em></h2>
+      </div>
+      <p class="section-desc" style="max-width:300px;font-size:.84rem">Ranges reflect natural variation across batch sizes. All items are made fresh per order — never mass-produced.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <p class="card-tag">Signature Item</p>
+        <h3 class="card-name">Protein Brownie</h3>
+        <p class="card-desc">A fudgy, dense brownie built on a high-protein isolate base. Rich cocoa depth with a moist crumb that rivals anything from a conventional bakery. Your post-lift reward, reimagined.</p>
+        <div class="protein-strip"><div class="protein-fill" style="width:85%"></div></div>
+        <div class="macro-bar">
+          <div class="macro-pill"><span class="macro-val">38–42g</span><span class="macro-lbl">Protein</span></div>
+          <div class="macro-pill"><span class="macro-val">9–14g</span><span class="macro-lbl">Carbs</span></div>
+          <div class="macro-pill"><span class="macro-val">3–4g</span><span class="macro-lbl">Fat</span></div>
+        </div>
+        <div class="cal-row"><span class="cal-label">Calories per serving</span><span class="cal-val">220–240 kcal</span></div>
+      </div>
+      <div class="menu-card">
+        <p class="card-tag">Fan Favorite</p>
+        <h3 class="card-name">Protein Cake</h3>
+        <p class="card-desc">Light, tender crumb with a vanilla-forward flavor profile. Surprisingly low-fat for a slice that genuinely feels like a celebration. The lowest calorie option on our menu — and the most deceptive.</p>
+        <div class="protein-strip"><div class="protein-fill" style="width:75%"></div></div>
+        <div class="macro-bar">
+          <div class="macro-pill"><span class="macro-val">32–36g</span><span class="macro-lbl">Protein</span></div>
+          <div class="macro-pill"><span class="macro-val">8–12g</span><span class="macro-lbl">Carbs</span></div>
+          <div class="macro-pill"><span class="macro-val">2–3g</span><span class="macro-lbl">Fat</span></div>
+        </div>
+        <div class="cal-row"><span class="cal-label">Calories per serving</span><span class="cal-val">190–220 kcal</span></div>
+      </div>
+      <div class="menu-card">
+        <p class="card-tag">New Arrival</p>
+        <h3 class="card-name">Protein Cake Pops</h3>
+        <p class="card-desc">Coated, bite-sized treats that pack a serious protein punch. Ideal for post-workout snacking or hitting your macros without committing to a full slice. Portioned, potent, and dangerously good.</p>
+        <div class="protein-strip"><div class="protein-fill" style="width:80%"></div></div>
+        <div class="macro-bar">
+          <div class="macro-pill"><span class="macro-val">34–38g</span><span class="macro-lbl">Protein</span></div>
+          <div class="macro-pill"><span class="macro-val">17–21g</span><span class="macro-lbl">Carbs</span></div>
+          <div class="macro-pill"><span class="macro-val">11–12g</span><span class="macro-lbl">Fat</span></div>
+        </div>
+        <div class="cal-row"><span class="cal-label">Calories per serving</span><span class="cal-val">310–340 kcal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ingredients-section" id="ingredients">
+  <div class="ingredients-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end">
+      <div>
+        <p class="section-label">What's Inside</p>
+        <h2 class="section-title">Ingredients that<br><em style="color:var(--accent)">work as hard</em> as you do.</h2>
+      </div>
+      <p class="section-desc" style="padding-bottom:.5rem">We source quality protein isolates and real baking staples. No proprietary blends, no fillers, no ingredient lists that require a chemistry degree.</p>
+    </div>
+    <div class="ing-grid">
+      <div class="ing-card">
+        <div class="ing-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <p class="ing-title">Whey Protein Isolate</p>
+        <p class="ing-desc">Cold-processed whey isolate with 90%+ protein content. Mixes cleanly into batter without gumminess or chalkiness.</p>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-13 7.5 2.5-2.5 5.5-3.5 8-3.5z"/></svg></div>
+        <p class="ing-title">Almond & Oat Flour</p>
+        <p class="ing-desc">A blend of almond and oat flour keeps carbs low while adding richness, moisture, and a genuine baked texture.</p>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 23.5 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>
+        <p class="ing-title">Greek Yogurt Base</p>
+        <p class="ing-desc">High-protein Greek yogurt replaces excess butter and oil, adding creaminess and boosting the protein profile simultaneously.</p>
+      </div>
+      <div class="ing-card">
+        <div class="ing-icon"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+        <p class="ing-title">Real Cocoa & Vanilla</p>
+        <p class="ing-desc">Dutch-processed cocoa and real vanilla extract — not flavoring. The difference is unmistakable in every bite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section" id="process">
+  <div class="process-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end">
+      <div>
+        <p class="section-label" style="color:var(--brown-light)">How We Bake</p>
+        <h2 class="section-title" style="color:var(--cream)">From target to table,<br><em style="color:var(--brown-light)">every step counts.</em></h2>
+      </div>
+      <p style="font-size:.88rem;color:rgba(239,232,216,.55);line-height:1.85;font-weight:300;padding-bottom:.4rem">We don't start with a dessert recipe and try to add protein. We start with the macros and engineer backward to create something that actually tastes like a real baked good.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card"><div class="process-num">01</div><p class="process-title">Set the Macro Target</p><p class="process-desc">Every recipe begins with a precise protein, carb, and fat target — not a flavor idea. The numbers come first, always.</p></div>
+      <div class="process-card"><div class="process-num">02</div><p class="process-title">Engineer the Formula</p><p class="process-desc">Ingredients are selected for both function and flavor. Protein sources are chosen for texture compatibility — not just content.</p></div>
+      <div class="process-card"><div class="process-num">03</div><p class="process-title">Taste-Test Obsessively</p><p class="process-desc">We bake it, taste it, and measure it. If the macros are off or the texture isn't right, back to step two. No exceptions.</p></div>
+      <div class="process-card"><div class="process-num">04</div><p class="process-title">Baked Fresh for You</p><p class="process-desc">Your order triggers your batch. Everything is made fresh — never pre-baked, never stored, never compromised.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="macros-section" id="macros">
+  <div class="macros-inner">
+    <div>
+      <p class="section-label">Macro Breakdown</p>
+      <h2 class="section-title">See exactly what<br>you're <em style="color:var(--accent)">eating.</em></h2>
+      <p class="section-desc">We publish macro ranges, not single numbers, because honest baking varies by batch. These are real measurements — not marketing estimates.</p>
+      <div class="macro-cta-box">
+        <p style="font-family:var(--serif);font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;font-weight:500">Protein density comparison</p>
+        <p>A typical commercial brownie delivers 2–4g of protein per serving. Ours delivers up to 42g — roughly 10–20x more at a fraction of the calories.</p>
+        <a class="btn-primary" style="font-size:.75rem;padding:.75rem 1.5rem;margin-top:1.5rem;display:inline-block" href="#order" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'});return false">Order Yours</a>
+      </div>
+    </div>
+    <div>
+      <div class="macro-compare-table">
+        <div class="mc-header"><span>Item</span><span>Protein</span><span>Carbs</span><span>Fat</span><span>Calories</span></div>
+        <div class="mc-row"><span class="name">Protein Brownie</span><span class="highlight">38–42g</span><span>9–14g</span><span>3–4g</span><span>220–240</span></div>
+        <div class="mc-row"><span class="name">Protein Cake</span><span class="highlight">32–36g</span><span>8–12g</span><span>2–3g</span><span>190–220</span></div>
+        <div class="mc-row"><span class="name">Cake Pops</span><span class="highlight">34–38g</span><span>17–21g</span><span>11–12g</span><span>310–340</span></div>
+        <div class="mc-row" style="background:rgba(92,61,30,.05);border-top:2px solid rgba(200,169,126,.25)">
+          <span class="name" style="color:var(--text-muted);font-size:.78rem;font-style:italic">Typical Brownie*</span>
+          <span style="color:var(--text-muted)">2–4g</span><span style="color:var(--text-muted)">35–45g</span><span style="color:var(--text-muted)">12–18g</span><span style="color:var(--text-muted)">350–450</span>
+        </div>
+      </div>
+      <p style="font-size:.68rem;color:var(--text-muted);margin-top:.6rem;font-style:italic">*Conventional commercial brownie, included for reference only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="order-inner">
+    <div class="order-info">
+      <p class="section-label">Place Your Order</p>
+      <h2 class="section-title" style="color:var(--cream)">Ready to eat<br><em style="color:var(--brown-light)">better?</em></h2>
+      <p>Fill out the form and we'll confirm your order within a few hours. All items are baked fresh — your order is your batch.</p>
+      <div style="margin-top:1.5rem">
+        <div class="order-detail-row"><div class="odr-icon">3d</div><div><p class="odr-title">Minimum lead time</p><p class="odr-text">Please order at least 3 days in advance for standard orders.</p></div></div>
+        <div class="order-detail-row"><div class="odr-icon">1wk</div><div><p class="odr-title">Bulk &amp; custom orders</p><p class="odr-text">Large or custom orders require a minimum of 1 week lead time.</p></div></div>
+        <div class="order-detail-row"><div class="odr-icon">$</div><div><p class="odr-title">Pricing on confirmation</p><p class="odr-text">Pricing is shared at order confirmation and varies by item and quantity.</p></div></div>
+        <div class="order-detail-row"><div class="odr-icon">IG</div><div><p class="odr-title">Follow us on Instagram</p><p class="odr-text">Stay up to date on new drops, limited batches, and behind-the-scenes content.</p></div></div>
+      </div>
+    </div>
+    <div class="order-form-wrap">
+      <p class="form-title">Start Your Order</p>
+      <p class="form-sub">We'll follow up to confirm details and pricing.</p>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="First"></div>
+        <div class="form-row"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Last"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@email.com"></div>
+      <div class="form-row"><label class="form-label">Phone (optional)</label><input class="form-input" type="tel" placeholder="+1 (000) 000-0000"></div>
+      <div class="form-row"><label class="form-label">What are you ordering?</label>
+        <select class="form-select"><option value="">Select an item...</option><option>Protein Brownie</option><option>Protein Cake</option><option>Protein Cake Pops</option><option>Mixed / Multiple Items</option><option>Custom / Bulk Order</option></select>
+      </div>
+      <div class="form-row"><label class="form-label">Quantity &amp; Notes</label><input class="form-input" type="text" placeholder="e.g. 12 brownies, need by Friday"></div>
+      <button class="form-submit">Submit Order Request</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-logo">The Dawg House Bakery Co.<span>Macro-Conscious Indulgence</span></p>
+      <p class="footer-tagline">High-protein baked goods crafted with precision and purpose. Built for people who refuse to choose between their goals and their dessert.</p>
+    </div>
+    <div class="footer-col"><p class="footer-col-title">Menu</p><ul><li><a href="#menu">Protein Brownie</a></li><li><a href="#menu">Protein Cake</a></li><li><a href="#menu">Cake Pops</a></li><li><a href="#order">Custom Orders</a></li></ul></div>
+    <div class="footer-col"><p class="footer-col-title">Learn</p><ul><li><a href="#about">Our Story</a></li><li><a href="#process">How We Bake</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#macros">Macro Breakdown</a></li></ul></div>
+    <div class="footer-col"><p class="footer-col-title">Connect</p><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#order">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 The Dawg House Bakery Co.</p>
+    <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Contact</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
